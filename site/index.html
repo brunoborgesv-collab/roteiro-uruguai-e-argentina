@@ -81,6 +81,8 @@ nav a{font-size:.66rem}
 .arrepio h3{font-size:1.45rem;color:var(--vermelho)}.sente{align-self:flex-start;background:var(--sol);border:2px solid var(--tinta);border-radius:6px;font-weight:700;padding:0 10px}
 .pag img{display:block;width:100%;border:6px solid #fff;box-shadow:0 4px 14px rgba(27,42,74,.25)}
 .botao{border:2px solid var(--tinta);border-radius:10px;padding:4px 12px;font-weight:700;text-decoration:none;font-size:.86rem;background:var(--claro)}
+nav a{font-size:.6rem;min-width:0}
+.tempo{background:#e3eefb;border-radius:8px;padding:8px 10px;font-size:.9rem}
 </style></head><body>
 <template id="capivara"><img src="arte/pequi.jpg" alt="Pequi, a capivara"></template>
 <main>
@@ -115,6 +117,11 @@ nav a{font-size:.66rem}
   <button class="forte larga" type="submit" id="dSalvar">Guardar no diário</button><p class="larga peq" id="dAviso" role="status"></p></form></section>
   <section id="paginas"></section>
   <section><button type="button" class="forte" id="dCronica" hidden>Pequi, escreva a nossa crônica</button><div class="obvio" id="cronica" hidden></div></section>
+</div>
+<div class="aba pagina" id="a-guia" hidden><div class="bandeirinhas"></div>
+  <section><p class="olho">Para não passar perrengue</p><h2>Guia prático</h2><p class="suave">O clima é o típico de janeiro, não a previsão. Olhem a previsão na semana da viagem. O horário de vocês lá é o mesmo de Goiânia.</p></section>
+  <section id="hoteis"></section>
+  <section><h2>Mala</h2><ul id="mala" class="lista"></ul></section>
 </div>
 <div class="aba pagina" id="a-pequi" hidden><div class="bandeirinhas"></div>
   <section><p class="olho">Capivara do cerrado, guia de vocês</p><h2>Fala com o Pequi</h2>
@@ -157,7 +164,7 @@ nav a{font-size:.66rem}
 </div></details>
 </div>
 </main>
-<nav aria-label="Seções"><a href="#viagem"><span>🧭</span>Viagem</a><a href="#ideias"><span>💘</span>Arrepios</a><a href="#diario"><span>📸</span>Diário</a><a href="#pequi"><span>🐾</span>Pequi</a><a href="#bilhetes"><span>🎟️</span>Bilhetes</a><a href="#nos"><span>✅</span>Nós</a></nav>
+<nav aria-label="Seções"><a href="#viagem"><span>🧭</span>Viagem</a><a href="#ideias"><span>💘</span>Arrepios</a><a href="#diario"><span>📸</span>Diário</a><a href="#guia"><span>🧳</span>Guia</a><a href="#pequi"><span>🐾</span>Pequi</a><a href="#bilhetes"><span>🎟️</span>Bilhetes</a><a href="#nos"><span>✅</span>Nós</a></nav>
 <script src="maplibre-gl.js"></script><script src="scrollama.min.js"></script>
-<script src="dados.js"></script><script src="art.js"></script><script src="emocoes.js"></script><script src="mapa.js"></script><script src="app.js"></script>
+<script src="dados.js"></script><script src="art.js"></script><script src="emocoes.js"></script><script src="mapa.js"></script><script src="pratico.js"></script><script src="app.js"></script>
 </body></html>

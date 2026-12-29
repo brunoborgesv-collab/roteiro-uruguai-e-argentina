@@ -1,6 +1,6 @@
 # Roteiro Uruguai e Argentina
 
-Página de viagem (20 a 30 de janeiro de 2027): mapa em capítulos, roteiro, momentos para sentir, diário com foto e uma capivara guia.
+Página de viagem (20 a 30 de janeiro de 2027): mapa em capítulos, roteiro, momentos para sentir, diário com foto, guia prático (clima, roupa, hotéis e mapas) e uma capivara guia.
 
 Versão pública: não tem nomes, fotos pessoais, passagens, códigos de reserva nem QR codes.
 
