@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Viagem Uruguai e Buenos Aires</title>
+<meta name="claude:search" content="Diário de viagem de um casal pelo Rio da Prata: história que se rola com mapa animado e fotos, mural de ideias para votar, passagens, pendências, gastos e uma capivara guia que conversa e fala.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="maplibre-gl.css"><style>
+@font-face{font-family:Titulo;src:url(fontes/titulo.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Filete;src:url(fontes/filete.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Texto;src:url(fontes/texto.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Texto;src:url(fontes/texto-b.woff2) format('woff2');font-weight:600 900;font-display:swap}
+:root{color-scheme:light;--papel:#fbf2dc;--claro:#fffaee;--tinta:#1b2a4a;--suave:#5c6580;--vermelho:#c8321f;--sol:#f4ac1c;--anil:#1f55a8;--folha:#1d7350;--serif:Titulo,Georgia,serif;--filete:Filete,cursive;--sans:Texto,system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;padding-bottom:96px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:2rem;color:var(--vermelho)}h3{font-size:1.25rem;color:var(--anil)}p{margin:0}a{color:var(--anil)}ol,ul{list-style:none;margin:0;padding:0}
+.suave{color:var(--suave)}.peq{font-size:.86rem}
+.olho{font:700 1.3rem/1.2 var(--filete);font-style:italic;color:var(--folha)}
+.pagina{max-width:680px;margin:0 auto;padding:8px 18px 32px;display:flex;flex-direction:column;gap:28px}
+section{display:flex;flex-direction:column;gap:14px}
+.bandeirinhas{height:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='34'%3E%3Cpath d='M0 2q80 10 160 0' fill='none' stroke='%231b2a4a' stroke-width='1.5'/%3E%3Cpath d='M4 3l26 3-14 24z' fill='%23c8321f'/%3E%3Cpath d='M36 6l26 1-13 25z' fill='%23f4ac1c'/%3E%3Cpath d='M68 7h26L81 32z' fill='%231f55a8'/%3E%3Cpath d='M100 7l26-1-13 25z' fill='%231d7350'/%3E%3Cpath d='M132 6l26-3-12 27z' fill='%23e8702a'/%3E%3C/svg%3E") repeat-x;flex:none}
+.hero{max-width:680px;margin:0 auto;padding:0 18px 36px;text-align:center}
+.hero .bandeirinhas{margin:0 -18px}
+.hero h1{font-size:clamp(2.6rem,12.5vw,4.6rem);color:var(--vermelho);text-shadow:3px 3px 0 var(--sol);margin:14px 0 6px}
+.hero h1 small{display:block;font:700 .48em var(--filete);font-style:italic;color:var(--anil);text-shadow:none}
+.cartaz{margin:16px 0;border:3px solid var(--tinta);box-shadow:8px 8px 0 var(--sol);background:var(--claro);padding:8px}
+.cartaz img{display:block;width:100%;height:auto}
+.selo{display:inline-flex;align-items:center;gap:10px;border:3px double var(--vermelho);color:var(--vermelho);padding:4px 18px;transform:rotate(-2deg);font-weight:700}
+.selo b{font:400 2.6rem var(--serif)}
+.seta-baixo{display:block;margin-top:16px;font:700 1.25rem var(--filete);font-style:italic;color:var(--folha)}
+#historia{position:relative}
+#mapa{position:sticky;top:0;height:100svh;width:100%;background:#a9d6dc}
+#passos{position:relative;margin-top:-100svh;z-index:2}
+.passo{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:46svh 16px 110px;pointer-events:none}
+.passo>*{pointer-events:auto}
+.cartao,.ideia,.bilhete{background:var(--claro);border:2.5px solid var(--tinta);border-radius:14px;box-shadow:6px 6px 0 rgba(27,42,74,.9)}
+.cartao{width:100%;max-width:520px;margin:0 auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.foto{margin:-20px -20px 0;height:230px;border-radius:11px 11px 0 0;border-bottom:2.5px solid var(--tinta);overflow:hidden}
+.foto img,.foto svg{width:100%;height:100%;object-fit:cover;display:block}
+.plano li{display:flex;gap:14px;padding:9px 0;border-bottom:1.5px dashed rgba(27,42,74,.3)}
+.hora{min-width:48px;color:var(--vermelho);font-weight:700;font-variant-numeric:tabular-nums;flex:none}
+.obvio{background:#fdeab5;border-radius:10px;padding:12px 14px}
+.capivara{display:flex;gap:10px;align-items:flex-start;background:#e1efdc;border:2px solid var(--folha);border-radius:14px;padding:10px 12px}
+.capivara img{width:60px;height:60px;border-radius:50%;object-fit:cover;object-position:78% 40%;border:2px solid var(--tinta);flex:none}
+.cidade{padding:40px 18px 60px;background:var(--papel);min-height:100svh;justify-content:center;gap:6px;text-align:center}
+.cidade .cartaz{width:100%;max-width:640px;margin:14px auto 0;box-shadow:8px 8px 0 var(--anil)}
+.cidade h2{font-size:clamp(2.6rem,13vw,5rem);text-shadow:3px 3px 0 var(--sol)}
+.cidade p:last-child{font-size:1.1rem;max-width:30ch;margin:0 auto}
+.pino{font-size:30px}
+.nomec{font:700 13px var(--sans);color:var(--tinta);background:var(--claro);border:2px solid var(--tinta);border-radius:6px;padding:1px 8px;white-space:nowrap}
+.maplibregl-ctrl-attrib{display:none}#mapa.de-longe .perto{display:none}
+nav{position:fixed;z-index:20;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:2px;padding:5px;width:min(460px,calc(100% - 20px));background:var(--claro);border:2.5px solid var(--tinta);border-radius:14px;box-shadow:4px 4px 0 var(--tinta)}
+nav a{flex:1;text-align:center;text-decoration:none;color:var(--tinta);font-size:.74rem;font-weight:700;padding:5px 2px;border-radius:9px;line-height:1.3}
+nav a span{display:block;font-size:1.2rem}
+nav a[aria-current]{background:var(--anil);color:#fff}
+input,select,button,textarea{font:inherit;color:var(--tinta);background:#fff;border:2px solid var(--tinta);border-radius:10px;padding:10px 14px;min-width:0}
+button{cursor:pointer;font-weight:700;background:var(--claro)}button:active{transform:translate(2px,2px)}
+button.forte{background:var(--vermelho);color:#fff;box-shadow:3px 3px 0 var(--tinta)}
+button.mini{padding:4px 12px;font-size:.86rem}
+button[aria-pressed=true]{background:var(--folha);color:#fff}
+:focus-visible{outline:3px solid var(--anil);outline-offset:2px}
+.fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:8px}.form .larga{grid-column:1/-1}
+summary{cursor:pointer;color:var(--anil);font-weight:700}details>form{margin-top:10px}
+.ideia{padding:20px;display:flex;flex-direction:column;gap:12px;margin-bottom:8px}
+.ideia.match{background:#fdeab5;box-shadow:6px 6px 0 var(--folha)}
+.tag{font-size:.76rem;font-weight:700;border:1.5px solid var(--tinta);border-radius:6px;padding:1px 8px}
+.chat{display:flex;flex-direction:column;gap:8px}.msg{padding:11px 15px;border-radius:14px;max-width:88%;white-space:pre-wrap;overflow-wrap:anywhere;border:2px solid var(--tinta)}
+.msg.eu{align-self:flex-end;background:var(--anil);color:#fff}.msg.ele{align-self:flex-start;background:var(--claro)}
+.bilhete{overflow:hidden}.bilhete>div{padding:18px}
+.rota{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:8px 0}
+.rota b{display:block;font:400 2rem/1.1 var(--serif);color:var(--anil)}.rota div:last-child{text-align:right}.seta{color:var(--vermelho)}
+.picote{border-top:2.5px dashed var(--tinta)}
+.pax{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.pax figure{margin:0;display:flex;gap:14px;align-items:center}
+.pax img{width:128px;height:128px;background:#fff;padding:8px;border:2px solid var(--tinta);image-rendering:pixelated}.pax figcaption{font-size:.9rem;overflow-wrap:anywhere}
+.aviso{background:#fdeab5;border:2.5px solid var(--vermelho);border-radius:12px;padding:14px 18px}
+.lista li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1.5px dashed rgba(27,42,74,.3)}
+.lista label{display:flex;gap:12px;flex:1}.quando{font-weight:700;color:var(--vermelho);min-width:84px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--folha);flex:none;margin-top:2px}.feito span{text-decoration:line-through;color:var(--suave)}
+.polaroides{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.polaroides img{width:100%;aspect-ratio:3/4;object-fit:cover;border:6px solid #fff;border-bottom-width:22px;box-shadow:0 4px 14px rgba(27,42,74,.25);transform:rotate(-3deg)}.polaroides img:nth-child(2){transform:rotate(2deg)}
+.tabela{overflow-x:auto}table{border-collapse:collapse;width:100%}td{padding:9px 6px;border-bottom:1.5px dashed rgba(27,42,74,.3);vertical-align:top}
+nav a{font-size:.66rem}
+.arrepio h3{font-size:1.45rem;color:var(--vermelho)}.sente{align-self:flex-start;background:var(--sol);border:2px solid var(--tinta);border-radius:6px;font-weight:700;padding:0 10px}
+.pag img{display:block;width:100%;border:6px solid #fff;box-shadow:0 4px 14px rgba(27,42,74,.25)}
+.botao{border:2px solid var(--tinta);border-radius:10px;padding:4px 12px;font-weight:700;text-decoration:none;font-size:.86rem;background:var(--claro)}
+</style></head><body>
+<template id="capivara"><img src="arte/pequi.jpg" alt="Pequi, a capivara"></template>
+<main>
+<div class="aba" id="a-viagem">
+ <header class="hero"><div class="bandeirinhas"></div>
+  <h1><small>Nós dois no</small>Carnaval do Rio da Prata</h1>
+  <p>Montevidéu, Colonia, Buenos Aires e Punta · 20 a 30 de janeiro de 2027</p>
+  <div class="cartaz"><img src="arte/baires.jpg" alt="Ilustração: casas do Caminito e um casal dançando tango"></div>
+  <p class="selo"><b id="dias"></b><span id="diasTxt"></span></p><span class="seta-baixo">role e venha com a gente ↓</span></header>
+ <div id="historia"><div id="mapa" aria-label="Mapa animado da rota"></div><div id="passos"></div></div>
+</div>
+<div class="aba pagina" id="a-ideias" hidden><div class="bandeirinhas"></div>
+  <section><p class="olho">Para sentir</p><h2>Os arrepios da viagem</h2><p class="suave">Oito momentos que valem a passagem, com a parte chata dita junto.</p></section>
+  <section id="arrepios"></section>
+  <section><h2>O que eu mudaria</h2><ul id="cortes" class="lista"></ul></section>
+  <section><h2>O que está rodando lá</h2><p class="peq suave">Lugares que se repetem em guias e no TikTok. Vejam de novo na semana da viagem.</p><div id="trends"></div></section>
+  <section><p class="olho">Para sonhar</p><h2>O que vocês dois querem?</h2><p class="suave">Cada um vota. Quando os dois querem, dá match.</p>
+  <div class="fila">Sou <button class="mini" data-eu="b">Pessoa A</button><button class="mini" data-eu="f">Pessoa B</button></div><div class="fila" id="filtros"></div>
+  <p class="peq suave" id="semVoto" hidden>Os votos só salvam para quem abre a página conectado e com permissão.</p></section>
+  <section id="ideias"></section>
+</div>
+<div class="aba pagina" id="a-diario" hidden><div class="bandeirinhas"></div>
+  <section><p class="olho">Dez minutos antes de dormir</p><h2>Nosso diário</h2>
+  <p class="obvio">Uma foto, uma sensação, uma frase de cada um. Sem editar, sem comparar. No fim, o Pequi junta tudo numa crônica.</p>
+  <form id="fDiario" class="form"><select id="dDia" aria-label="Dia"></select><select id="dQuem" aria-label="Quem escreve"><option value="b">Pessoa A</option><option value="f">Pessoa B</option></select>
+  <p class="larga peq" id="dMomento"></p>
+  <div class="larga fila" id="dSente" role="group" aria-label="O que sentiu"></div>
+  <label class="larga">Foto do dia<br><input type="file" id="dFoto" accept="image/*" style="width:100%"></label>
+  <p class="larga peq suave" id="semFoto" hidden>As fotos só sobem para quem abre a página como editor.</p>
+  <textarea class="larga" id="dTexto" rows="3" placeholder="A frase de hoje" aria-label="A frase de hoje"></textarea>
+  <button type="button" id="dLegenda" class="larga" hidden>🐾 Pequi, sugira uma legenda para a foto</button>
+  <button class="forte larga" type="submit" id="dSalvar">Guardar no diário</button><p class="larga peq" id="dAviso" role="status"></p></form></section>
+  <section id="paginas"></section>
+  <section><button type="button" class="forte" id="dCronica" hidden>Pequi, escreva a nossa crônica</button><div class="obvio" id="cronica" hidden></div></section>
+</div>
+<div class="aba pagina" id="a-pequi" hidden><div class="bandeirinhas"></div>
+  <section><p class="olho">Capivara do cerrado, guia de vocês</p><h2>Fala com o Pequi</h2>
+  <div class="capivara" id="saudacao"></div><div class="fila" id="atalhos"></div><div class="chat" id="chat" aria-live="polite"></div>
+  <form id="fChat" class="form"><textarea class="larga" id="pergunta" rows="2" placeholder="Pergunte ao Pequi…" aria-label="Sua pergunta"></textarea>
+  <label class="larga fila peq"><input type="checkbox" id="web"> Pesquisar na internet (mais lento; aí ele não mexe no roteiro)</label>
+  <button class="forte" type="submit">Enviar</button><button type="button" id="parar">Parar</button></form>
+  <p class="peq suave" id="semChat" hidden>O Pequi só conversa quando a página é aberta dentro do Claude, por quem está conectado.</p></section>
+</div>
+<div class="aba pagina" id="a-bilhetes" hidden><div class="bandeirinhas"></div><section><h2>Bilhetes</h2><p>Passagens, códigos de reserva e QR codes não ficam no repositório.</p></section></div>
+<div class="aba pagina" id="a-nos" hidden><div class="bandeirinhas"></div>
+  <section><h2>Pendências</h2><p class="suave" id="estado">Carregando…</p><ul class="lista" id="checks"></ul>
+  <form class="form" id="fCheck"><input class="larga" id="cTexto" required placeholder="Nova pendência" aria-label="Nova pendência"><button class="forte larga" type="submit">Adicionar</button></form></section>
+  <section><h2>Gastos</h2>
+  <form class="form" id="fGasto"><input id="gDesc" required placeholder="O que foi" aria-label="O que foi"><input id="gValor" required inputmode="decimal" placeholder="Valor" aria-label="Valor">
+  <select id="gMoeda" aria-label="Moeda"><option>BRL</option><option>UYU</option><option>ARS</option><option>USD</option></select><select id="gQuem" aria-label="Quem pagou"><option value="b">Pessoa A pagou</option><option value="f">Pessoa B pagou</option></select>
+  <button class="forte larga" type="submit">Anotar</button></form><ul class="lista" id="gastos"></ul><p id="saldo"></p></section>
+  <details><summary>A crítica do roteiro e as fontes</summary><div class="pagina" style="padding:24px 0">
+  <section><h2>O que estava errado</h2>
+  <p>A primeira versão guardava bilhetes; não planejava. E o roteiro tinha choques de data que ela não viu:</p>
+  <div class="tabela"><table>
+    <tr><td><b>25/01 é segunda:</b> o Museu Casa Rosada não abre segunda nem terça.</td><td>Ver a Casa Rosada por fora e trocar o museu pelo MALBA, que abre segunda.</td></tr>
+    <tr><td><b>26/01 é terça:</b> o MALBA fecha.</td><td>Terça vira o dia da memória (ex-ESMA) e do tango queer.</td></tr>
+    <tr><td><b>27/01 come o dia</b> entre barco, carro e estrada.</td><td>Barco direto para Montevidéu (cerca de 2h15 a 2h45) e carro retirado e devolvido no Uruguai, saindo e voltando pela capital.</td></tr>
+    <tr><td><b>30/01:</b> voo internacional às 11:55, com carro para devolver.</td><td>Sair de Punta até 6h30 (estimativa). Sem festa longa no dia 29.</td></tr>
+    <tr><td><b>Seguro-saúde:</b> a Argentina passou a exigir por decreto (366/2025); as fontes divergem sobre a cobrança na fronteira.</td><td>Contratar um seguro que cubra os dois países.</td></tr>
+    <tr><td><b>Faltam</b> hospedagens, barco de volta, carro e o ônibus do Pessoa B.</td><td>Estão nas pendências.</td></tr>
+    <tr><td><b>Perdas de calendário:</b> as Llamadas (candombe) são só em 5 e 6/02.</td><td>Aproveitem o desfile inaugural do dia 21 e as escolas de samba no dia 22.</td></tr>
+  </table></div></section>
+  <section><h2>Código aberto usado</h2><p>O mapa é o <a href="https://maplibre.org">MapLibre GL</a>, a rolagem é o <a href="https://github.com/russellsamora/scrollama">Scrollama</a>, o formato de capítulos segue o <a href="https://github.com/digidem/maplibre-storymap">maplibre-storymap</a> e o contorno dos países é do <a href="https://www.naturalearthdata.com">Natural Earth</a>. As licenças estão em <a href="LICENCAS.txt">LICENCAS.txt</a>. Fotos das cidades: <a href="https://www.pexels.com">Pexels</a>. Ilustrações geradas com IA no Figma.</p></section>
+<section><h2>Fontes para conferir</h2>
+  <ul class="peq">
+    <li><a href="https://www.elobservador.com.uy/cultura-y-espectaculos/arranca-el-carnaval-mas-largo-del-mundo-todas-las-fechas-desfiles-concursos-y-muestras-agendar-n6056636">Datas do Carnaval 2027 (El Observador)</a></li>
+    <li><a href="https://www.argentina.gob.ar/derechoshumanos/museo-sitio-de-memoria-esma">Museu Sítio de Memória ESMA</a></li>
+    <li><a href="https://www.buenosaires123.com.ar/museos/malba.html">Horários do MALBA</a></li>
+    <li><a href="https://mume.montevideo.gub.uy/">Museo de la Memoria, Montevidéu</a></li>
+    <li><a href="https://www.uruguaytourism.org/buenos-aires-to-montevideo-ferry/">Barco Buenos Aires–Montevidéu</a></li>
+  </ul>
+  <p class="peq suave">Pesquisa de 29/12/2026. Horários de janeiro mudam: confirmem na véspera.</p></section>
+</div></details>
+</div>
+</main>
+<nav aria-label="Seções"><a href="#viagem"><span>🧭</span>Viagem</a><a href="#ideias"><span>💘</span>Arrepios</a><a href="#diario"><span>📸</span>Diário</a><a href="#pequi"><span>🐾</span>Pequi</a><a href="#bilhetes"><span>🎟️</span>Bilhetes</a><a href="#nos"><span>✅</span>Nós</a></nav>
+<script src="maplibre-gl.js"></script><script src="scrollama.min.js"></script>
+<script src="dados.js"></script><script src="art.js"></script><script src="emocoes.js"></script><script src="mapa.js"></script><script src="app.js"></script>
+</body></html>

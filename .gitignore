@@ -1,0 +1,9 @@
+cache/
+node_modules/
+*.tgz
+__pycache__/
+.env
+*.pdf
+bilhetes*
+capturas/
+ferramentas/dados/

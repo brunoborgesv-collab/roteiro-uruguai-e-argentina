@@ -1,0 +1,16 @@
+// Ilustrações originais, uma por cidade. Se existir foto do lugar (FOTOS), ela substitui o desenho.
+const cena=(a,b,sol,corpo)=>`<svg viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${a.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="800" height="360" fill="url(#g${a.slice(1)})"/>${sol}${corpo}</svg>`;
+const agua=(c1,c2)=>`<path d="M0 270Q200 255 400 270T800 268V360H0Z" fill="${c1}"/><g stroke="${c2}" stroke-width="4" stroke-linecap="round" opacity=".6"><path d="M80 295h90M300 318h130M560 300h80M660 335h70M130 340h60"/></g>`;
+const ARTE={
+'Montevidéu':cena('#2b4c7e','#f7a072','<circle cx="600" cy="220" r="62" fill="#ffd68a"/>',
+ '<g fill="#1d2f4f"><path d="M150 270V150h24v-30h14V80h8V45h4v35h8v40h14v30h24v120Z"/><rect x="250" y="200" width="60" height="70"/><rect x="315" y="175" width="44" height="95"/><rect x="365" y="215" width="80" height="55"/><rect x="60" y="215" width="70" height="55"/></g><g fill="#ffd68a" opacity=".8"><path d="M186 135h6v10h-6zM198 135h6v10h-6zM180 170h6v10h-6zM205 190h6v10h-6zM330 195h6v10h-6z"/></g>'+agua('#24456e','#f7a072')),
+'Colonia':cena('#6a4c93','#ffb36b','<circle cx="230" cy="245" r="70" fill="#ffe08a"/>',
+ agua('#4b3b72','#ffb36b')+'<g fill="#2e2147"><path d="M500 275l10-170h50l10 170Z"/><rect x="503" y="88" width="64" height="18" rx="4"/><path d="M515 88V62h40v26Z"/><path d="M510 62q25-28 50 0Z"/><path d="M580 280v-70l50-32 50 32v70ZM690 280v-55l40-26 40 26v55Z"/></g><rect x="521" y="68" width="28" height="16" fill="#ffe08a"/><g fill="#ffe08a"><rect x="605" y="232" width="16" height="22" rx="8"/><rect x="642" y="232" width="16" height="22" rx="8"/></g>'),
+'Buenos Aires':cena('#0f1b3d','#d65a9a','<circle cx="160" cy="90" r="34" fill="#fff3d6"/>',
+ '<g fill="#1a1440"><path d="M0 360V230h60v-40h50v60h40v-90h55v100h45v-60h60v160Z"/><path d="M470 360V200h50v40h40v-100h60v90h45v-50h60v70h75v110Z"/></g><path d="M384 360L392 70l8-22 8 22 8 290Z" fill="#f4f1ff"/><g fill="#ffd166"><path d="M75 205h8v12h-8zM165 175h8v12h-8zM190 205h8v12h-8zM585 165h8v12h-8zM585 200h8v12h-8zM690 205h8v12h-8z"/></g><rect y="315" width="800" height="45" fill="#120d2e"/>'),
+'Punta del Este':cena('#38a3c9','#bfe9e4','<circle cx="650" cy="80" r="46" fill="#fff2a8"/>',
+ agua('#1c7c99','#fff')+'<path d="M0 305Q220 270 450 300T800 296V360H0Z" fill="#f2d29b"/><g fill="#c99b62"><path d="M250 320q-8-90 12-104 16-8 18 8l4 96ZM305 322q-4-124 18-136 18-6 18 12l-6 124ZM368 322l8-112q4-18 20-14 14 4 10 24l-10 102ZM426 318l14-86q6-14 20-9 12 7 6 24l-14 73Z"/><path d="M180 330q14-46 40-56 16-2 8 14l-20 44Z"/></g>'),
+'Goiânia':cena('#7ec8e3','#fde7b0','<circle cx="110" cy="90" r="40" fill="#ffdd66"/>',
+ '<path d="M0 290Q250 230 500 285T800 270V360H0Z" fill="#8aa95a"/><path d="M590 300q8-60 0-100" stroke="#6b4a2f" stroke-width="14" fill="none"/><g fill="#f5c518"><circle cx="560" cy="190" r="40"/><circle cx="610" cy="165" r="48"/><circle cx="650" cy="205" r="36"/><circle cx="600" cy="215" r="34"/></g><path d="M200 130l150-40 40-42 22 4-18 44 60-14 20-20 16 2-12 34-260 62-40-28Z" fill="#fff"/><path d="M90 175h90M120 195h60" stroke="#fff" stroke-width="5" stroke-linecap="round"/>')
+};
+const FOTOS={};
