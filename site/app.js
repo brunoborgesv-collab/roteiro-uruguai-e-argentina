@@ -143,11 +143,11 @@ function desenhaDiario(){
 }
 
 // abas
-const ABAS={viagem:'',ideias:'',diario:'',pequi:'Oi! Pergunta o que quiser. Só não sei nadar de costas nem prever fila.',bilhetes:'',nos:''};
+const ABAS={viagem:'',guia:'',ideias:'',diario:'',pequi:'Oi! Pergunta o que quiser. Só não sei nadar de costas nem prever fila.',bilhetes:'',nos:''};
 function aba(){const h=location.hash.slice(1),a=h in ABAS?h:'viagem';for(const k in ABAS)$('a-'+k).hidden=k!==a;
   document.querySelectorAll('nav a').forEach(l=>l.hash==='#'+a?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current'));dispatchEvent(new Event('resize'))}
 addEventListener('hashchange',()=>{aba();scrollTo(0,0)});
-montaHistoria();desenhaDia();desenhaIdeias();montaArrepios();montaDiario();aba();diz(ABAS.pequi);iniciaMapa();
+montaHistoria();desenhaDia();desenhaIdeias();montaArrepios();montaDiario();montaPratico();aba();diz(ABAS.pequi);iniciaMapa();
 if(hot.y)scrollTo(0,hot.y);
 
 (async()=>{
@@ -160,6 +160,7 @@ if(hot.y)scrollTo(0,hot.y);
   const ouve=(c,f)=>db.collection(c).onSnapshot(s=>f(s.docs.map(d=>({id:d.id,...d.data()}))),()=>diz('Perdi a conexão com os dados. Recarreguem a página.'));
   ouve('checks',l=>{dados.checks=l;desenhaChecks()});
   ouve('itens',l=>{dados.itens=l;desenhaDia()});
+  ouve('hoteis',l=>{hoteis=Object.fromEntries(l.map(x=>[x.id,x]));desenhaPratico()});
   ouve('votes',l=>{dados.votes=Object.fromEntries(l.map(v=>[v.id,v]));desenhaIdeias()});
   ouve('gastos',l=>{dados.gastos=l;desenhaGastos()});
   ouve('diario',l=>{dados.diario=l;desenhaDiario()});
